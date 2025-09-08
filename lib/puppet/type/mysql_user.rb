@@ -63,6 +63,12 @@ Puppet::Type.newtype(:mysql_user) do
     end
   end
 
+  newproperty(:sha2_password_hash) do
+    desc 'caching_sha2_password encrypted password'
+    newvalues(:true, :false)
+    defaultto :true
+  end
+
   newproperty(:plugin) do
     desc 'The authentication plugin of the user.'
     newvalue(%r{\w+})

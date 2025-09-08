@@ -31,9 +31,10 @@ class mysql::server::root_password {
   # manage root password if it is set
   if $mysql::server::create_root_user and $root_password_set {
     mysql_user { 'root@localhost':
-      ensure        => present,
-      password_hash => Deferred('mysql::password', [$mysql::server::root_password]),
-      require       => Exec['remove install pass'],
+      ensure             => present,
+      password_hash      => Deferred('mysql::password', [$mysql::server::root_password]),
+      sha2_password_hash => $mysql::server::sha2_root_password,
+      require            => Exec['remove install pass'],
     }
   }
 
